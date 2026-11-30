@@ -484,9 +484,14 @@ equation with a positive wave speed and the global Lax-Friedrichs splitting, dis
 neighbor remain, so the assembled matrix is
 `-a * couple_discontinuously(D^-, mesh, Val(:minus))`.
 
-The scale is found by bisection on `[0, max_scale]`, which assumes the spectral radius to grow
-monotonically with it. The search stops once the bracket is smaller than `rtol` relative to its
-upper end. An error is thrown if the budget is not binding below `max_scale`.
+The scale is found by bisection on `[0, max_scale]`. It returns a scale that satisfies the
+budget and lies within `rtol` (relative to the upper end of the bracket) of a larger one that
+violates it. This is the largest admissible scale if the admissible scales in `[0, max_scale]`
+form an interval `[0, s]`. That holds if the spectral radius grows monotonically with the scale,
+but also if it first decreases and then grows. The latter occurs for the FD-FSBP dissipation of
+[`GlaubitzLampertMattssonNiemeläWinters2026FD`](@ref): the extreme eigenvalues of the central
+semidiscretization then lie on or close to the imaginary axis, and weak dissipation can
+reduce their modulus. An error is thrown if the budget is not binding below `max_scale`.
 
 See also [`dissipation_matrix`](@ref), [`upwind_operators`](@ref),
 and [`GlaubitzLampertMattssonNiemeläWinters2026DG`](@ref).
@@ -524,7 +529,8 @@ function semidiscretization_spectral_radius(D, S, source, num_elements)
     return maximum(abs, eigvals(Matrix(coupled)))
 end
 
-# Largest `scale >= 0` with `rho(scale * S_shape) <= (1 + tol) * rho(0)`, cf. `StiffnessBudget`.
+# Largest `scale >= 0` with `rho(scale * S_shape) <= (1 + tol) * rho(0)`, provided the admissible
+# scales form an interval; cf. the docstring of `StiffnessBudget`.
 function calibrate_stiffness_budget(D, S_shape, source, budget::StiffnessBudget)
     (; tol, num_elements, max_scale, rtol) = budget
     rho(scale) = semidiscretization_spectral_radius(D, scale * S_shape, source,
