@@ -702,12 +702,17 @@ end
             rho = SBPE.semidiscretization_spectral_radius(D, epsilon * S_shape, source,
                                                           budget.num_elements)
             @test isapprox(rho / rho_0, 1 + budget.tol, rtol = 1e-8)
-            # The budget is the default, so it gives the same dissipation matrix
-            @test isapprox(Matrix(dissipation_matrix(monomials, D, source)),
-                           epsilon * S_shape, atol = 1e-12)
             # A tighter budget gives less dissipation
             @test SBPE.calibrate_stiffness_budget(D, S_shape, source,
                                                   StiffnessBudget(tol = 1 // 10)) < epsilon
+            # The default is the budget with the tolerance `1 // 100`, which gives less
+            # dissipation, but still a positive amount
+            epsilon_default = SBPE.calibrate_stiffness_budget(D, S_shape, source,
+                                                              StiffnessBudget(tol = 1 //
+                                                                                    100))
+            @test 0 < epsilon_default < epsilon
+            @test isapprox(Matrix(dissipation_matrix(monomials, D, source)),
+                           epsilon_default * S_shape, atol = 1e-12)
         end
         # The calibrated scaling is essentially resolution independent
         @test all(isapprox(epsilon, 1.0, rtol = 0.1) for epsilon in epsilons)

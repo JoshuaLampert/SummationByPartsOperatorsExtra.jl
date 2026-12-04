@@ -14,7 +14,7 @@ dx = step(LinRange(xmin, xmax, N))
 # smallest bandwidth for which the optimization converges for this function space. The
 # dissipation matrix is built from generalized divided differences and its strength is
 # calibrated by a stiffness budget, i.e. it is the largest one for which the spectral radius of
-# the semidiscretization grows by at most 20 %.
+# the semidiscretization grows by at most 1 %.
 basis_functions = [one, identity, exp]
 D = function_space_operator(basis_functions, nodes, GlaubitzNordströmÖffner2023();
                             bandwidth = 3, size_boundary = 8, different_values = false)

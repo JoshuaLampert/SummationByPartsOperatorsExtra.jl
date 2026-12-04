@@ -756,8 +756,8 @@ end
 
 @doc raw"""
     dissipation_matrix(basis_functions, D, source::GlaubitzLampertMattssonNiemeläWinters2026FD;
-                       epsilon = StiffnessBudget(), C = I, normalization = :two_norm,
-                       rtol = sqrt(eps(eltype(grid(D)))))
+                       epsilon = StiffnessBudget(tol = 1 // 100), C = I,
+                       normalization = :two_norm, rtol = sqrt(eps(eltype(grid(D)))))
 
 Construct a banded dissipation matrix `S` on the grid of the central derivative operator `D`, e.g.
 a banded [`function_space_operator`](@ref), for the function space ``\mathcal{F}`` spanned by the
@@ -783,7 +783,13 @@ rare and dissipation in the volume cannot be substituted by dissipation at inter
 
 The `epsilon` keyword argument sets the dissipation strength. It is either a
 [`StiffnessBudget`](@ref), which calibrates it from the semidiscretization built with `D` and is
-the choice proposed in the reference, or a non-negative `Real`. Note that `D` enters only through
+the choice proposed in the reference, or a non-negative `Real`. The default tolerance `1 // 100`
+is smaller than the one of the DG-type construction: the extreme eigenvalues of the central
+semidiscretization lie close to the imaginary axis, and weak dissipation moves them into the left
+half-plane without increasing their modulus much. A tolerance of `1 // 100` thus already admits
+dissipation that removes most of the unresolved content, whereas a larger one, e.g. `1 // 5`,
+damps somewhat more at the price of a correspondingly smaller stable time step of explicit time
+integration methods. The tolerance can be tuned for the time integration method at hand. Note that `D` enters only through
 its grid unless `epsilon` is a [`StiffnessBudget`](@ref). It plays the role that the flat rate
 `lambda` plays for the DG-type construction; per-mode weights have no analogue here, since the
 window weighting `C` is the corresponding degree of freedom.
@@ -799,7 +805,7 @@ See also [`upwind_operators`](@ref).
 """
 function dissipation_matrix(basis_functions, D::AbstractNonperiodicDerivativeOperator,
                             source::GlaubitzLampertMattssonNiemeläWinters2026FD;
-                            epsilon = StiffnessBudget(), C = I,
+                            epsilon = StiffnessBudget(tol = 1 // 100), C = I,
                             normalization = :two_norm,
                             rtol = sqrt(eps(eltype(grid(D)))))
     D_tilde = annihilation_matrix(basis_functions, grid(D); normalization, rtol)
