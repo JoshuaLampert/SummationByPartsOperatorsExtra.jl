@@ -1,15 +1,15 @@
 
-function default_opt_alg(::GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized)
+function default_opt_alg(::GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized)
     return LBFGSB()
 end
-function default_options(::GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized,
+function default_options(::GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized,
                          verbose)
     return Options(g_tol = 1e-10, iterations = 10000, show_trace = verbose)
 end
 
 function SummationByPartsOperatorsExtra.dissipation_eigenvalues(test_functions, D,
                                                                 enriched_basis, K,
-                                                                source::GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized;
+                                                                source::GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized;
                                                                 autodiff = Optim.ADTypes.AutoForwardDiff(),
                                                                 sigma0 = nothing,
                                                                 verbose = false,

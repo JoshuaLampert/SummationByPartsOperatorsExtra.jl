@@ -68,7 +68,7 @@ end
 
     x_L = -1.0
     x_R = 1.0
-    source = GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized()
+    source = GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized()
     for compact in (true, false)
         show(IOContext(devnull, :compact => compact), source)
     end
@@ -170,11 +170,11 @@ end
     import Optim, ForwardDiff
 
     # This reproduces the negative result documented for
-    # `GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized`: the accuracy objective
+    # `GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized`: the accuracy objective
     # cannot select a dissipation matrix. It drives the eigenvalues of all enrichment modes
     # that overlap a test function to zero and leaves the remaining ones at their initial
     # guess, since those are invisible to the objective.
-    source = GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized()
+    source = GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized()
     basis_functions = [one, identity, exp]
     K = length(basis_functions)
     N = 6
@@ -225,7 +225,7 @@ end
     using LinearAlgebra: I, dot, issymmetric, eigvals
     import Optim, ForwardDiff
 
-    source = GlaubitzLampertMattssonNiemeläWinters2026DG()
+    source = GlaubitzLampertMattssonNiemeläWinters2027DG()
     for compact in (true, false)
         show(IOContext(devnull, :compact => compact), source)
     end
@@ -345,7 +345,7 @@ end
     import Optim, ForwardDiff
 
     SBPE = SummationByPartsOperatorsExtra
-    source = GlaubitzLampertMattssonNiemeläWinters2026DG()
+    source = GlaubitzLampertMattssonNiemeläWinters2027DG()
     basis_functions = [one, identity, exp]
     K = length(basis_functions)
     N = 6
@@ -356,7 +356,7 @@ end
                                                            sqrt(eps()))
     S_shape = SBPE.eigen_dissipation_matrix(enriched_basis.V, -ones(N - K))
 
-    # Reference values of the reference given in `GlaubitzLampertMattssonNiemeläWinters2026DG`:
+    # Reference values of the reference given in `GlaubitzLampertMattssonNiemeläWinters2027DG`:
     # the budget-calibrated flat rate is `lambda* = 0.80` at a spectral radius ratio of `1.20`
     budget = StiffnessBudget()
     scale = SBPE.calibrate_stiffness_budget(D, S_shape, source, budget)
@@ -416,7 +416,7 @@ end
     import Optim, ForwardDiff
 
     SBPE = SummationByPartsOperatorsExtra
-    source = GlaubitzLampertMattssonNiemeläWinters2026DG()
+    source = GlaubitzLampertMattssonNiemeläWinters2027DG()
     basis_functions = [one, identity, exp]
     basis_functions_derivatives = [zero, one, exp]
     K = length(basis_functions)
@@ -443,7 +443,7 @@ end
     @test w ≈ errors[(K + 1):N] / sum(errors[(K + 1):N])
     @test sum(w) ≈ 1
 
-    # Reference values of the reference given in `GlaubitzLampertMattssonNiemeläWinters2026DG`:
+    # Reference values of the reference given in `GlaubitzLampertMattssonNiemeläWinters2027DG`:
     # the per-mode ratio of the dissipation-induced derivative error to the central error is
     # `(0.90, 0.16, 0.06)` for the flat choice, but `(0.39, 0.34, 0.35)` for the weighted one
     function error_ratios(lambda)
@@ -527,7 +527,7 @@ end
     import Optim, ForwardDiff
 
     SBPE = SummationByPartsOperatorsExtra
-    source = GlaubitzLampertMattssonNiemeläWinters2026FD()
+    source = GlaubitzLampertMattssonNiemeläWinters2027FD()
     for compact in (true, false)
         show(IOContext(devnull, :compact => compact), source)
     end
@@ -688,7 +688,7 @@ end
     # stay consistent. In the interior it does so at the expected rate `2K - 1 = 5`; the overall
     # rate is limited by the one-sided windows at the boundary.
     let monomials = [x -> x^k for k in 0:2]
-        source_dg = GlaubitzLampertMattssonNiemeläWinters2026DG()
+        source_dg = GlaubitzLampertMattssonNiemeläWinters2027DG()
         residuals_fd = Float64[]
         residuals_fd_interior = Float64[]
         residuals_dg = Float64[]
@@ -769,7 +769,7 @@ end
     basis_functions = [one, identity, exp]
     nodes = collect(range(-1.0, 1.0, length = 6))
     D = function_space_operator(basis_functions, nodes, GlaubitzNordströmÖffner2023())
-    source = GlaubitzLampertMattssonNiemeläWinters2026DG()
+    source = GlaubitzLampertMattssonNiemeläWinters2027DG()
     S = dissipation_matrix(basis_functions, D, source; lambda = -0.8)
     D_upwind = upwind_operators(D, S, source)
 

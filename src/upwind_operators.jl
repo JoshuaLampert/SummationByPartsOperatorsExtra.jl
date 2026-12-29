@@ -26,62 +26,62 @@ function Base.show(io::IO,
 end
 
 """
-    GlaubitzLampertMattssonNiemeläWinters2026DG()
+    GlaubitzLampertMattssonNiemeläWinters2027DG()
 
 Function space upwind SBP operators of DG type, i.e. with a dense dissipation matrix acting on
 the whole unresolved complement of the function space, given in
-- Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026):
+- Glaubitz, Lampert, Mattsson, Niemelä, Winters (2027):
   Upwind summation-by-parts operators for general function spaces.
   In preparation.
 
 See [`dissipation_matrix`](@ref), [`upwind_operators`](@ref),
 and [`StiffnessBudget`](@ref).
 """
-struct GlaubitzLampertMattssonNiemeläWinters2026DG <: SourceOfCoefficients end
+struct GlaubitzLampertMattssonNiemeläWinters2027DG <: SourceOfCoefficients end
 
-function Base.show(io::IO, source::GlaubitzLampertMattssonNiemeläWinters2026DG)
+function Base.show(io::IO, source::GlaubitzLampertMattssonNiemeläWinters2027DG)
     if get(io, :compact, false)
         summary(io, source)
     else
         print(io,
-              "Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026) \n",
+              "Glaubitz, Lampert, Mattsson, Niemelä, Winters (2027) \n",
               "  Upwind summation-by-parts operators for general function spaces. \n",
               "  In preparation.")
     end
 end
 
 """
-    GlaubitzLampertMattssonNiemeläWinters2026FD()
+    GlaubitzLampertMattssonNiemeläWinters2027FD()
 
 Function space upwind SBP operators of FD type, i.e. with a banded dissipation matrix built from
 generalized divided differences, which acts locally instead of on the whole unresolved complement
 of the function space, given in
-- Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026):
+- Glaubitz, Lampert, Mattsson, Niemelä, Winters (2027):
   Upwind summation-by-parts operators for general function spaces.
   In preparation.
 
 See [`dissipation_matrix`](@ref), [`upwind_operators`](@ref), [`annihilation_matrix`](@ref),
 and [`StiffnessBudget`](@ref).
 """
-struct GlaubitzLampertMattssonNiemeläWinters2026FD <: SourceOfCoefficients end
+struct GlaubitzLampertMattssonNiemeläWinters2027FD <: SourceOfCoefficients end
 
-function Base.show(io::IO, source::GlaubitzLampertMattssonNiemeläWinters2026FD)
+function Base.show(io::IO, source::GlaubitzLampertMattssonNiemeläWinters2027FD)
     if get(io, :compact, false)
         summary(io, source)
     else
         print(io,
-              "Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026) \n",
+              "Glaubitz, Lampert, Mattsson, Niemelä, Winters (2027) \n",
               "  Upwind summation-by-parts operators for general function spaces. \n",
               "  In preparation.")
     end
 end
 
 """
-    GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized()
+    GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized()
 
 Function space upwind SBP operators whose dissipation matrix is determined by minimizing the
 error of the upwind operators on a set of test functions, given in
-- Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026):
+- Glaubitz, Lampert, Mattsson, Niemelä, Winters (2027):
   Upwind summation-by-parts operators for general function spaces.
   In preparation.
 
@@ -92,15 +92,15 @@ See [`upwind_operators`](@ref).
     kept here for reproducibility. It does not yield useful dissipation, see the discussion in
     the docstring of [`dissipation_matrix`](@ref).
 """
-struct GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized <: SourceOfCoefficients end
+struct GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized <: SourceOfCoefficients end
 
 function Base.show(io::IO,
-                   source::GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized)
+                   source::GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized)
     if get(io, :compact, false)
         summary(io, source)
     else
         print(io,
-              "Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026) \n",
+              "Glaubitz, Lampert, Mattsson, Niemelä, Winters (2027) \n",
               "  Upwind summation-by-parts operators for general function spaces. \n",
               "  In preparation.")
     end
@@ -110,9 +110,9 @@ end
 # shared by all of them dispatch on this union, so that they do not extend the function of
 # SummationByPartsOperators.jl for argument types we do not own.
 const UpwindSourceOfCoefficients = Union{GlaubitzRanochaWintersSchlottkeLakemperÖffnerGassner2025,
-                                         GlaubitzLampertMattssonNiemeläWinters2026DG,
-                                         GlaubitzLampertMattssonNiemeläWinters2026FD,
-                                         GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized}
+                                         GlaubitzLampertMattssonNiemeläWinters2027DG,
+                                         GlaubitzLampertMattssonNiemeläWinters2027FD,
+                                         GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized}
 
 # The dissipation matrix is negative semi-definite if and only if its non-zero eigenvalues are
 # non-positive.
@@ -157,9 +157,9 @@ The central operator `D` is stored unchanged in the resulting
 [`UpwindOperators`](@extref SummationByPartsOperators.UpwindOperators). The `source` is stored
 in `D^-` and `D^+` and must be one of the sources of upwind operators of this package, i.e.,
 [`GlaubitzRanochaWintersSchlottkeLakemperÖffnerGassner2025`](@ref),
-[`GlaubitzLampertMattssonNiemeläWinters2026DG`](@ref),
-[`GlaubitzLampertMattssonNiemeläWinters2026FD`](@ref), or
-[`GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized`](@ref).
+[`GlaubitzLampertMattssonNiemeläWinters2027DG`](@ref),
+[`GlaubitzLampertMattssonNiemeläWinters2027FD`](@ref), or
+[`GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized`](@ref).
 
 !!! warning "Experimental implementation"
     This is an experimental feature and may change in future releases.
@@ -264,7 +264,7 @@ end
 
 """
     dissipation_matrix(basis_functions, D,
-                       source::GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized;
+                       source::GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized;
                        test_functions, enrichment_functions = nothing,
                        rtol = sqrt(eps(eltype(grid(D)))),
                        autodiff = Optim.ADTypes.AutoForwardDiff(),
@@ -288,7 +288,7 @@ The `autodiff` method can be set with `autodiff` using the interface of [ADTypes
 The initial guess for the optimization problem can be set with `sigma0`, which is a vector of negative eigenvalues of the dissipation matrix `S`. If omitted,
 a default initial guess of `-1.0` is used for all eigenvalues. The `verbose` flag can be set to `true` to print additional information about the optimization process.
 
-See also [`GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized`](@ref) for details.
+See also [`GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized`](@ref) for details.
 
 !!! warning "This construction is degenerate and only kept for reproducibility"
     The objective above cannot select a dissipation matrix. Using ``D^\\pm \\varphi_l = D \\varphi_l \\pm M^{-1} S \\varphi_l / 2``
@@ -304,7 +304,7 @@ See also [`GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized`](@ref) f
     This is an experimental feature and may change in future releases.
 """
 function dissipation_matrix(basis_functions, D::AbstractNonperiodicDerivativeOperator,
-                            source::GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized;
+                            source::GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized;
                             test_functions, enrichment_functions = nothing,
                             rtol = sqrt(eps(eltype(grid(D)))), kwargs...)
     nodes = grid(D)
@@ -443,7 +443,7 @@ with nodal values ``\mathbf{v}_j``. Pass it to [`StiffnessBudget`](@ref).
 Modes that `D` differentiates accurately receive weak damping, while the budget is concentrated on
 the modes with the largest errors. The `e_j` are fixed data computed from the central operator, so
 nothing is optimized here and the degeneracy of
-[`GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized`](@ref) cannot occur.
+[`GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized`](@ref) cannot occur.
 
 In contrast to [`FlatWeights`](@ref), the result depends on the enrichment functions, both through
 the space they span, which is what defines ``\mathbf{v}_j'``, and through the orthonormal basis of
@@ -489,12 +489,12 @@ budget and lies within `rtol` (relative to the upper end of the bracket) of a la
 violates it. This is the largest admissible scale if the admissible scales in `[0, max_scale]`
 form an interval `[0, s]`. That holds if the spectral radius grows monotonically with the scale,
 but also if it first decreases and then grows. The latter occurs for the FD-FSBP dissipation of
-[`GlaubitzLampertMattssonNiemeläWinters2026FD`](@ref): the extreme eigenvalues of the central
+[`GlaubitzLampertMattssonNiemeläWinters2027FD`](@ref): the extreme eigenvalues of the central
 semidiscretization then lie on or close to the imaginary axis, and weak dissipation can
 reduce their modulus. An error is thrown if the budget is not binding below `max_scale`.
 
 See also [`dissipation_matrix`](@ref), [`upwind_operators`](@ref),
-and [`GlaubitzLampertMattssonNiemeläWinters2026DG`](@ref).
+and [`GlaubitzLampertMattssonNiemeläWinters2027DG`](@ref).
 
 !!! warning "Experimental implementation"
     This is an experimental feature and may change in future releases.
@@ -599,13 +599,13 @@ function dissipation_weights(weights::ErrorWeights, D, enriched_basis, K, basis_
 end
 
 """
-    dissipation_matrix(basis_functions, D, source::GlaubitzLampertMattssonNiemeläWinters2026DG;
+    dissipation_matrix(basis_functions, D, source::GlaubitzLampertMattssonNiemeläWinters2027DG;
                        lambda = StiffnessBudget(), enrichment_functions = nothing,
                        rtol = sqrt(eps(eltype(grid(D)))))
 
 Construct a dissipation matrix `S` on the grid of the central derivative operator `D` for the
 function space spanned by the `basis_functions` following the DG-type construction of the
-reference in [`GlaubitzLampertMattssonNiemeläWinters2026DG`](@ref).
+reference in [`GlaubitzLampertMattssonNiemeläWinters2027DG`](@ref).
 
 The matrix is given by `S = V * Diagonal([0, ..., 0, lambda...]) * V'`, where `V` is an orthogonal
 matrix whose first `K = length(basis_functions)` columns span the nodal values of the
@@ -636,7 +636,7 @@ See also [`upwind_operators`](@ref).
     This is an experimental feature and may change in future releases.
 """
 function dissipation_matrix(basis_functions, D::AbstractNonperiodicDerivativeOperator,
-                            source::GlaubitzLampertMattssonNiemeläWinters2026DG;
+                            source::GlaubitzLampertMattssonNiemeläWinters2027DG;
                             lambda = StiffnessBudget(), enrichment_functions = nothing,
                             rtol = sqrt(eps(eltype(grid(D)))))
     nodes = grid(D)
@@ -651,19 +651,19 @@ end
 # The `N - K` eigenvalues of the dissipation matrix that are not forced to be zero. The first
 # argument specifies how they are determined, which is why its meaning depends on the `source` -
 # just as for `dissipation_matrix`. The method for
-# `GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized` needs to solve an optimization
+# `GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized` needs to solve an optimization
 # problem and is therefore provided by a package extension.
 
 # Fixed eigenvalues do not depend on the operator
 function dissipation_eigenvalues(lambda::Real, D, enriched_basis, K,
-                                 source::GlaubitzLampertMattssonNiemeläWinters2026DG;
+                                 source::GlaubitzLampertMattssonNiemeläWinters2027DG;
                                  basis_functions = nothing)
     V = enriched_basis.V
     return fill(convert(eltype(V), lambda), size(V, 1) - K)
 end
 
 function dissipation_eigenvalues(lambda::AbstractVector, D, enriched_basis, K,
-                                 source::GlaubitzLampertMattssonNiemeläWinters2026DG;
+                                 source::GlaubitzLampertMattssonNiemeläWinters2027DG;
                                  basis_functions = nothing)
     V = enriched_basis.V
     n_enrichment = size(V, 1) - K
@@ -674,7 +674,7 @@ function dissipation_eigenvalues(lambda::AbstractVector, D, enriched_basis, K,
 end
 
 function dissipation_eigenvalues(budget::StiffnessBudget, D, enriched_basis, K,
-                                 source::GlaubitzLampertMattssonNiemeläWinters2026DG;
+                                 source::GlaubitzLampertMattssonNiemeläWinters2027DG;
                                  basis_functions)
     V = enriched_basis.V
     # Without unresolved modes, the dissipation matrix vanishes and there is nothing to calibrate
@@ -692,7 +692,7 @@ end
 Banded matrix ``\widetilde{D} \in \mathbb{R}^{(N - K) \times N}`` of generalized divided
 differences of the function space ``\mathcal{F}`` spanned by the `K` `basis_functions` on the `N`
 `nodes`, following the reference in
-[`GlaubitzLampertMattssonNiemeläWinters2026FD`](@ref). The `i`-th row is supported on the window
+[`GlaubitzLampertMattssonNiemeläWinters2027FD`](@ref). The `i`-th row is supported on the window
 `i:(i + K)` of `K + 1` consecutive nodes and holds the coefficient vector
 ``\mathbf{d}^{(i)}``, unique up to scaling, with
 ```math
@@ -767,14 +767,14 @@ function divided_difference_coefficients(V_window, normalization, rtol)
 end
 
 @doc raw"""
-    dissipation_matrix(basis_functions, D, source::GlaubitzLampertMattssonNiemeläWinters2026FD;
+    dissipation_matrix(basis_functions, D, source::GlaubitzLampertMattssonNiemeläWinters2027FD;
                        epsilon = StiffnessBudget(tol = 1 // 100), C = I,
                        normalization = :two_norm, rtol = sqrt(eps(eltype(grid(D)))))
 
 Construct a banded dissipation matrix `S` on the grid of the central derivative operator `D`, e.g.
 a banded [`function_space_operator`](@ref), for the function space ``\mathcal{F}`` spanned by the
 `basis_functions` following the FD-type construction of the reference in
-[`GlaubitzLampertMattssonNiemeläWinters2026FD`](@ref),
+[`GlaubitzLampertMattssonNiemeläWinters2027FD`](@ref),
 ```math
 S = -\varepsilon \, \widetilde{D}^T C \widetilde{D},
 ```
@@ -785,7 +785,7 @@ function space, and `f' * S * f < 0` otherwise, provided the unisolvence assumpt
 [`annihilation_matrix`](@ref) holds and ``\varepsilon > 0``.
 
 In contrast to the DG-type construction for
-[`GlaubitzLampertMattssonNiemeläWinters2026DG`](@ref), the dissipation acts *locally*: `S` is
+[`GlaubitzLampertMattssonNiemeläWinters2027DG`](@ref), the dissipation acts *locally*: `S` is
 banded with bandwidth at most `2K + 1`, and each row of ``\widetilde{D}`` behaves like
 ``h_\mathrm{loc}^K`` times a fixed differential operator with kernel ``\mathcal{F}`` on functions
 that are smooth relative to the local node spacing. Hence ``P^{-1} S`` vanishes under refinement on
@@ -817,7 +817,7 @@ See also [`upwind_operators`](@ref).
     This is an experimental feature and may change in future releases.
 """
 function dissipation_matrix(basis_functions, D::AbstractNonperiodicDerivativeOperator,
-                            source::GlaubitzLampertMattssonNiemeläWinters2026FD;
+                            source::GlaubitzLampertMattssonNiemeläWinters2027FD;
                             epsilon = StiffnessBudget(tol = 1 // 100), C = I,
                             normalization = :two_norm,
                             rtol = sqrt(eps(eltype(grid(D)))))
@@ -830,7 +830,7 @@ end
 # The scaling parameter `epsilon` of the FD-type dissipation matrix. As for
 # `dissipation_eigenvalues`, the first argument specifies how it is determined.
 function dissipation_scale(epsilon::Real, D, S_shape,
-                           source::GlaubitzLampertMattssonNiemeläWinters2026FD)
+                           source::GlaubitzLampertMattssonNiemeläWinters2027FD)
     if epsilon < 0
         throw(ArgumentError("the scaling parameter of the dissipation matrix must be non-negative, got $epsilon"))
     end
@@ -838,7 +838,7 @@ function dissipation_scale(epsilon::Real, D, S_shape,
 end
 
 function dissipation_scale(budget::StiffnessBudget, D, S_shape,
-                           source::GlaubitzLampertMattssonNiemeläWinters2026FD)
+                           source::GlaubitzLampertMattssonNiemeläWinters2027FD)
     if !(budget.weights isa FlatWeights)
         throw(ArgumentError("the FD-type dissipation matrix has a single scaling parameter and no per-mode weights; use `StiffnessBudget()` and the weighting matrix `C` of `dissipation_matrix` instead"))
     end
@@ -862,9 +862,9 @@ is exact for, `D^-` and `D^+` are exact for the same function space.
 
 Which construction is used, and which keyword arguments are accepted, is determined by the
 `source`; see the corresponding methods of [`dissipation_matrix`](@ref) for
-[`GlaubitzLampertMattssonNiemeläWinters2026DG`](@ref),
-[`GlaubitzLampertMattssonNiemeläWinters2026FD`](@ref), and
-[`GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized`](@ref).
+[`GlaubitzLampertMattssonNiemeläWinters2027DG`](@ref),
+[`GlaubitzLampertMattssonNiemeläWinters2027FD`](@ref), and
+[`GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized`](@ref).
 
 !!! warning "Experimental implementation"
     This is an experimental feature and may change in future releases.

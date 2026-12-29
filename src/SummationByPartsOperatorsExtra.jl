@@ -70,9 +70,9 @@ export SubcellOperator, GlaubitzLampertWintersNordström2025, subcell_operator,
        left_projection_left, left_projection_right,
        right_projection_left, right_projection_right
 export GlaubitzRanochaWintersSchlottkeLakemperÖffnerGassner2025,
-       GlaubitzLampertMattssonNiemeläWinters2026DG,
-       GlaubitzLampertMattssonNiemeläWinters2026FD,
-       GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized,
+       GlaubitzLampertMattssonNiemeläWinters2027DG,
+       GlaubitzLampertMattssonNiemeläWinters2027FD,
+       GlaubitzLampertMattssonNiemeläWinters2027AccuracyOptimized,
        dissipation_matrix, annihilation_matrix,
        StiffnessBudget, FlatWeights, ErrorWeights
 export AnalysisCallback, tstops, quantities

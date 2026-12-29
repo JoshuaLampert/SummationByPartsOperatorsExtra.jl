@@ -19,7 +19,7 @@ basis_functions = [one, identity, exp]
 D = function_space_operator(basis_functions, nodes, GlaubitzNordströmÖffner2023();
                             bandwidth = 3, size_boundary = 8, different_values = false)
 D_upwind = upwind_operators(D, basis_functions,
-                            GlaubitzLampertMattssonNiemeläWinters2026FD())
+                            GlaubitzLampertMattssonNiemeläWinters2027FD())
 
 # equation
 # The initial condition carries the highest frequency the grid supports on top of a smooth wave.
