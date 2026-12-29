@@ -33,6 +33,7 @@ makedocs(;
          plugins = [links, CodeBlocks()],
          # Explicitly specify documentation structure
          pages = ["Home" => "index.md",
+             "Upwind operators" => "upwind_operators.md",
              "Development" => "development.md",
              "Reference" => "ref.md",
              "Changelog" => "changelog.md",

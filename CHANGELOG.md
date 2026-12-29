@@ -14,6 +14,11 @@ for human readability.
   `multidimensional_function_space_operator` can construct operators whose weights do not sum up
   to the volume of the domain (`normalize_weights = false`), which some function spaces need for
   exactness ([#133]).
+- `upwind_operators` can construct upwind function space SBP operators of DG and FD type from a
+  central operator and the basis functions of the function space. The strength of the dissipation
+  is calibrated by a `StiffnessBudget` by default.
+- `dissipation_matrix` and `annihilation_matrix` give access to the building blocks of these
+  operators.
 
 #### Changed
 

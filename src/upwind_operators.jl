@@ -32,7 +32,7 @@ Function space upwind SBP operators of DG type, i.e. with a dense dissipation ma
 the whole unresolved complement of the function space, given in
 - Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026):
   Upwind summation-by-parts operators for general function spaces.
-  [DOI: TODO](TODO)
+  In preparation.
 
 See [`dissipation_matrix`](@ref), [`upwind_operators`](@ref),
 and [`StiffnessBudget`](@ref).
@@ -46,7 +46,7 @@ function Base.show(io::IO, source::GlaubitzLampertMattssonNiemeläWinters2026DG)
         print(io,
               "Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026) \n",
               "  Upwind summation-by-parts operators for general function spaces. \n",
-              "  TODO.")
+              "  In preparation.")
     end
 end
 
@@ -58,7 +58,7 @@ generalized divided differences, which acts locally instead of on the whole unre
 of the function space, given in
 - Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026):
   Upwind summation-by-parts operators for general function spaces.
-  [DOI: TODO](TODO)
+  In preparation.
 
 See [`dissipation_matrix`](@ref), [`upwind_operators`](@ref), [`annihilation_matrix`](@ref),
 and [`StiffnessBudget`](@ref).
@@ -72,7 +72,7 @@ function Base.show(io::IO, source::GlaubitzLampertMattssonNiemeläWinters2026FD)
         print(io,
               "Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026) \n",
               "  Upwind summation-by-parts operators for general function spaces. \n",
-              "  TODO.")
+              "  In preparation.")
     end
 end
 
@@ -83,14 +83,14 @@ Function space upwind SBP operators whose dissipation matrix is determined by mi
 error of the upwind operators on a set of test functions, given in
 - Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026):
   Upwind summation-by-parts operators for general function spaces.
-  [DOI: TODO](TODO)
+  In preparation.
 
 See [`upwind_operators`](@ref).
 
 !!! warning "Degenerate construction"
     This construction is documented in the reference above as a *negative* result and is only
     kept here for reproducibility. It does not yield useful dissipation, see the discussion in
-    the docstring of [`upwind_operators`](@ref).
+    the docstring of [`dissipation_matrix`](@ref).
 """
 struct GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized <: SourceOfCoefficients end
 
@@ -102,7 +102,7 @@ function Base.show(io::IO,
         print(io,
               "Glaubitz, Lampert, Mattsson, Niemelä, Winters (2026) \n",
               "  Upwind summation-by-parts operators for general function spaces. \n",
-              "  TODO.")
+              "  In preparation.")
     end
 end
 
@@ -316,10 +316,6 @@ function dissipation_matrix(basis_functions, D::AbstractNonperiodicDerivativeOpe
     return eigen_dissipation_matrix(enriched_basis.V, sigma)
 end
 
-# Legendre polynomials of the lowest degrees whose nodal values are not already contained in the
-# span of the columns of `M`, mapped from the reference interval `[-1, 1]` to the interval spanned
-# by the `nodes`. Degrees `0, ..., N - 1` always suffice since the nodal values of the polynomials
-# of degree at most `N - 1` span all of `R^N`.
 # Legendre polynomial of the given `degree`, mapped from the reference interval `[-1, 1]` to the
 # interval spanned by the `nodes`
 function reference_legendre(nodes, degree)
@@ -340,6 +336,10 @@ function reference_legendre_derivative(nodes, degree)
     return derivative
 end
 
+# Legendre polynomials of the lowest degrees whose nodal values are not already contained in the
+# span of the columns of `M`, mapped from the reference interval `[-1, 1]` to the interval spanned
+# by the `nodes`. Degrees `0, ..., N - 1` always suffice since the nodal values of the polynomials
+# of degree at most `N - 1` span all of `R^N`.
 function default_enrichment_functions(M, nodes, n_enrichment, rtol)
     N = length(nodes)
     enrichment_functions = Vector{Any}(undef, 0)
@@ -435,10 +435,10 @@ struct FlatWeights end
 Damp the unresolved modes proportionally to the error the central operator makes on them, i.e. use
 `lambda_j = -scale * w_j` with `w_j = e_j / sum(e)` and
 ```math
-e_j = \\| D \\mathbf{v}_j - \\mathbf{v}_j' \\|_P, \\qquad j = K+1, \\dots, N,
+e_j = \| D \mathbf{v}_j - \mathbf{v}_j' \|_P, \qquad j = K+1, \dots, N,
 ```
-where ``\\mathbf{v}_j'`` collects the nodal derivative values of the function in the enriched space
-with nodal values ``\\mathbf{v}_j``. Pass it to [`StiffnessBudget`](@ref).
+where ``\mathbf{v}_j'`` collects the nodal derivative values of the function in the enriched space
+with nodal values ``\mathbf{v}_j``. Pass it to [`StiffnessBudget`](@ref).
 
 Modes that `D` differentiates accurately receive weak damping, while the budget is concentrated on
 the modes with the largest errors. The `e_j` are fixed data computed from the central operator, so
@@ -446,7 +446,7 @@ nothing is optimized here and the degeneracy of
 [`GlaubitzLampertMattssonNiemeläWinters2026AccuracyOptimized`](@ref) cannot occur.
 
 In contrast to [`FlatWeights`](@ref), the result depends on the enrichment functions, both through
-the space they span, which is what defines ``\\mathbf{v}_j'``, and through the orthonormal basis of
+the space they span, which is what defines ``\mathbf{v}_j'``, and through the orthonormal basis of
 the unresolved complement they induce.
 
 Computing the `e_j` requires the derivatives of the basis functions, which have to be passed as
@@ -475,8 +475,8 @@ Determine the scale of the dissipation matrix from a *stiffness budget*: the lar
 that the spectral radius of the semidiscretization grows by at most a factor `1 + tol` over the
 one of the central operator. The eigenvalues are `lambda_j = -scale * w_j` with the `weights` `w_j`
 given by [`FlatWeights`](@ref) or [`ErrorWeights`](@ref); their normalization is immaterial since
-any rescaling is absorbed by the calibrated scale. Pass it as the `lambda` argument of [`dissipation_matrix`](@ref) or
-[`upwind_operators`](@ref).
+any rescaling is absorbed by the calibrated scale. Pass it as the `lambda` argument (DG type) or
+the `epsilon` argument (FD type) of [`dissipation_matrix`](@ref) or [`upwind_operators`](@ref).
 
 The semidiscretization is the periodic upwind FSBP-SAT discretization of the linear advection
 equation with a positive wave speed and the global Lax-Friedrichs splitting, discretized on
@@ -510,6 +510,11 @@ end
 function StiffnessBudget(weights = FlatWeights(); tol = 1 // 5, num_elements = 2,
                          max_scale = 100, rtol = 1.0e-10)
     tol, max_scale, rtol = promote(float(tol), float(max_scale), float(rtol))
+    @argcheck tol>=0 "tol = $tol must be non-negative"
+    @argcheck num_elements>=1 "num_elements = $num_elements must be positive"
+    @argcheck max_scale>0 "max_scale = $max_scale must be positive"
+    # The bisection cannot resolve the bracket beyond machine precision
+    @argcheck rtol>=eps(typeof(rtol)) "rtol = $rtol must be at least machine precision"
     return StiffnessBudget(weights, tol, num_elements, max_scale, rtol)
 end
 
@@ -561,6 +566,8 @@ end
 function dissipation_weights(weights::ErrorWeights, D, enriched_basis, K, basis_functions)
     enrichment_functions_derivatives = if isnothing(weights.enrichment_functions_derivatives)
         enriched_basis.enrichment_functions_derivatives
+    elseif !isnothing(enriched_basis.enrichment_functions_derivatives)
+        throw(ArgumentError("`enrichment_functions_derivatives` must only be passed together with the corresponding `enrichment_functions`"))
     else
         weights.enrichment_functions_derivatives
     end
@@ -582,6 +589,11 @@ function dissipation_weights(weights::ErrorWeights, D, enriched_basis, K, basis_
     for j in (K + 1):N
         residual = D_matrix * view(V, :, j) - view(V_x, :, j)
         errors[j - K] = sqrt(dot(residual, P, residual))
+    end
+    # If `D` is exact on all unresolved modes, the errors are only rounding errors
+    scale = maximum(v_x -> sqrt(dot(v_x, P, v_x)), eachcol(V_x))
+    if maximum(errors) <= sqrt(eps(eltype(errors))) * scale
+        throw(ArgumentError("the central operator is exact for all enrichment functions, so the errors cannot be used as weights; use `FlatWeights` instead"))
     end
     return errors / sum(errors)
 end
@@ -636,8 +648,6 @@ function dissipation_matrix(basis_functions, D::AbstractNonperiodicDerivativeOpe
     return eigen_dissipation_matrix(enriched_basis.V, sigma)
 end
 
-# Vector of the `N - K` negative eigenvalues of the dissipation matrix from the `lambda` argument,
-# which is either a scalar (flat choice) or a vector.
 # The `N - K` eigenvalues of the dissipation matrix that are not forced to be zero. The first
 # argument specifies how they are determined, which is why its meaning depends on the `source` -
 # just as for `dissipation_matrix`. The method for
@@ -667,6 +677,8 @@ function dissipation_eigenvalues(budget::StiffnessBudget, D, enriched_basis, K,
                                  source::GlaubitzLampertMattssonNiemeläWinters2026DG;
                                  basis_functions)
     V = enriched_basis.V
+    # Without unresolved modes, the dissipation matrix vanishes and there is nothing to calibrate
+    size(V, 1) == K && return zeros(eltype(V), 0)
     weights = dissipation_weights(budget.weights, D, enriched_basis, K, basis_functions)
     S_shape = eigen_dissipation_matrix(V, -weights)
     scale = calibrate_stiffness_budget(D, S_shape, source, budget)
@@ -675,7 +687,7 @@ end
 
 @doc raw"""
     annihilation_matrix(basis_functions, nodes; normalization = :two_norm,
-                        rtol = sqrt(eps(eltype(nodes))))
+                        rtol = sqrt(eps(float(eltype(nodes)))))
 
 Banded matrix ``\widetilde{D} \in \mathbb{R}^{(N - K) \times N}`` of generalized divided
 differences of the function space ``\mathcal{F}`` spanned by the `K` `basis_functions` on the `N`
@@ -712,11 +724,11 @@ choice weights the windows differently and does matter.
     This is an experimental feature and may change in future releases.
 """
 function annihilation_matrix(basis_functions, nodes; normalization = :two_norm,
-                             rtol = sqrt(eps(eltype(nodes))))
+                             rtol = sqrt(eps(float(eltype(nodes)))))
     N = length(nodes)
     K = length(basis_functions)
     @argcheck K<N "length(basis_functions) = $K must be smaller than the number of nodes N = $N"
-    V = vandermonde_matrix(basis_functions, nodes)
+    V = float(vandermonde_matrix(basis_functions, nodes))
     D_tilde = zeros(eltype(V), N - K, N)
     for i in 1:(N - K)
         window = i:(i + K)
@@ -789,10 +801,11 @@ semidiscretization lie close to the imaginary axis, and weak dissipation moves t
 half-plane without increasing their modulus much. A tolerance of `1 // 100` thus already admits
 dissipation that removes most of the unresolved content, whereas a larger one, e.g. `1 // 5`,
 damps somewhat more at the price of a correspondingly smaller stable time step of explicit time
-integration methods. The tolerance can be tuned for the time integration method at hand. Note that `D` enters only through
-its grid unless `epsilon` is a [`StiffnessBudget`](@ref). It plays the role that the flat rate
-`lambda` plays for the DG-type construction; per-mode weights have no analogue here, since the
-window weighting `C` is the corresponding degree of freedom.
+integration methods. The tolerance can be tuned for the time integration method at hand. The
+`epsilon` plays the role that the flat rate `lambda` plays for the DG-type construction; per-mode
+weights have no analogue here, since the window weighting `C` is the corresponding degree of
+freedom. Note that `D` enters only through its grid unless `epsilon` is a
+[`StiffnessBudget`](@ref).
 
 The reference uses `C = I` throughout, which is the default: on an equidistant grid with a
 translation invariant function space all interior windows are congruent, so any weighting derived

@@ -401,6 +401,14 @@ end
     # A budget that is never binding cannot be calibrated
     @test_throws ArgumentError SBPE.calibrate_stiffness_budget(D, S_shape, source,
                                                                StiffnessBudget(tol = 1e6))
+    @test_throws ArgumentError StiffnessBudget(tol = -0.1)
+    @test_throws ArgumentError StiffnessBudget(num_elements = 0)
+    @test_throws ArgumentError StiffnessBudget(max_scale = 0)
+    @test_throws ArgumentError StiffnessBudget(rtol = 0)
+
+    # Without unresolved modes, there is no dissipation to calibrate
+    D_full = legendre_derivative_operator(-1.0, 1.0, 3)
+    @test iszero(dissipation_matrix([one, identity, x -> x^2], D_full, source))
 end
 
 @testitem "Upwind operators (error-weighted damping rates)" begin
@@ -502,6 +510,16 @@ end
                                                       lambda = StiffnessBudget(ErrorWeights(;
                                                                                             basis_functions_derivatives = [zero,
                                                                                                 one])))
+    # derivatives of enrichment functions without the enrichment functions themselves
+    weights_mismatch = ErrorWeights(; basis_functions_derivatives,
+                                    enrichment_functions_derivatives = [cos, cos, cos])
+    @test_throws ArgumentError dissipation_matrix(basis_functions, D, source;
+                                                  lambda = StiffnessBudget(weights_mismatch))
+    # The errors vanish if the central operator is exact for all enrichment functions
+    D_legendre = legendre_derivative_operator(-1.0, 1.0, N)
+    weights_exact = ErrorWeights(; basis_functions_derivatives = [zero, one])
+    @test_throws ArgumentError dissipation_matrix([one, identity], D_legendre, source;
+                                                  lambda = StiffnessBudget(weights_exact))
 end
 
 @testitem "Upwind operators (FD construction)" begin
@@ -534,6 +552,8 @@ end
         D_tilde_2 = annihilation_matrix(monomials, nodes)
         @test isapprox(D_tilde, sqrt(20) * D_tilde_2, atol = 1e-12)
         @test all(isapprox(norm(D_tilde_2[i, :]), 1) for i in 1:(N - 3))
+        # Integer nodes are supported
+        @test annihilation_matrix(monomials, 1:N) ≈ D_tilde_2
         # The rows are linearly independent, so the kernel is exactly the function space
         @test rank(D_tilde) == N - 3
     end

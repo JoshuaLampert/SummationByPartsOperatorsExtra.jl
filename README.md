@@ -12,8 +12,8 @@
 implements some extra functionality for the package [SummationByPartsOperators.jl](https://github.com/ranocha/SummationByPartsOperators.jl).
 SummationByPartsOperatorsExtra.jl is still in an early stage of development and is mainly meant to be used
 for research purposes.
-Until now, the package focuses on the implementation of function space summation-by-parts operators in one and multiple dimensions
-and on subcell summation-by-parts operators.
+Until now, the package focuses on the implementation of function space summation-by-parts operators in one and multiple dimensions,
+including upwind operators in one dimension, and on subcell summation-by-parts operators.
 
 ## Installation
 
